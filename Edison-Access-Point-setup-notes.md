@@ -332,6 +332,8 @@ Now run an update so that the testing repos will be included in those scanned by
     
     E: Some index files failed to download. They have been ignored, or old ones used instead.
 
+**_[NEXT UP..]_**
+
     apt-get -t testing install hostapd
 
 **_[WHICH TAKES US TO..]_**
