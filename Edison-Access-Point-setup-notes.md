@@ -1,7 +1,6 @@
 # Set up an ODK Aggregate server on an Intel Edison
 
-**_[MY COMMENTS LOOK LIKE THIS]_**
-**_[HERE'S FULL LOG: https://gist.github.com/geotheory/c141f2186781dc8a4211]_**
+**_[MY COMMENTS LOOK LIKE THIS. HERE'S FULL LOG: https://gist.github.com/geotheory/c141f2186781dc8a4211]_**
 
 I'm doing this from an Ubuntu laptop.  If you're using Windows or OSX, you'll probably have to do some different stuff, at least up until the point where you've got the operating system installed on the Edison.
 
