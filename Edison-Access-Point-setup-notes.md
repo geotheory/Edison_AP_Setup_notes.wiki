@@ -145,7 +145,7 @@ every now and again; it'll show you the percentages of the various partitions yo
     mv /var /home/edison/
     ln -s /home/edison/var/ /var
 
-**[I now skipped the stuff from here down to AP setup]**
+**_[I NOW SKIP THE NEXT BITS DOWN TO AAP SETUP]_**
 
 Depending on the circumstances, you may later put the /var/ folder back where it belongs, but for the moment we want to avoid hitting the storage ceiling.  Speaking of that, a friend once showed me how to delete all the .deb files that had already been installed and were taking up space; I should try to remember how to do that.
 
