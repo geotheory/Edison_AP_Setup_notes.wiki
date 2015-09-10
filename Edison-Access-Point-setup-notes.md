@@ -1,5 +1,8 @@
 # Set up an ODK Aggregate server on an Intel Edison
 
+**_[MY COMMENTS LOOK LIKE THIS]_**
+**_[HERE'S FULL LOG: https://gist.github.com/geotheory/c141f2186781dc8a4211]_**
+
 I'm doing this from an Ubuntu laptop.  If you're using Windows or OSX, you'll probably have to do some different stuff, at least up until the point where you've got the operating system installed on the Edison.
 
 You'll need to have wireless Internet wherever you are doing this setup; you'll have to download and install a lot of stuff onto the Edison through its wifi connection.  You will, of course, also need to know the network name and password for said wifi.  
