@@ -245,6 +245,8 @@ Now  get out of postgres command line and stop being the "postgres" user and get
     \q
     exit
 
+**_[CONTINUED HERE SO THERE IS A BASIC SERVER TO TEST]_**
+
 # Now set up Nginx webserver for a welcome page
 
     apt-get update
@@ -259,6 +261,8 @@ Symlink the Nginx folder to /home, again to avoid running out of room on the Edi
     ln -s /home/edison/www/ /usr/share/nginx/www
 
 If you know how to run a webserver, bully for you, you'll almost certainly do something better than what I'm about to propose!
+
+**_[WORKS OK]_**
 
 Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  We'll deal with that later; for the moment I just wanted to get Nginx installed while we were still connected to the internet.
 
@@ -298,6 +302,8 @@ You'll need to install dnsmasq and hostapd.  These are programs that will allow 
 
     apt-get install dnsmasq
 
+**_[SEEMS TO INSTALL WITHOUT A PROBLEM]_**
+
 Unfortunately the version of hostapd natively installed in Ubilinux doesn't work with the hardware.  You need to upgrade to the testing version of hostapd.  Instructions about this are here: https://communities.intel.com/thread/61455 (see the bit labeled "Correct Answer).  Heres's the upshot:
 
 Set up Ubilinux to update with the repository for the "testing" versions of various tools with this command that adds a repository of bleeding-edge packages to the sources list:
@@ -317,7 +323,30 @@ And add this text in the file before saving and quitting Nano:
 Now run an update so that the testing repos will be included in those scanned by Ubilinux when it looks for stuff to install, and install the new hostapd.
 
     apt-get update
+
+**_[THIS RESULTS IN..]_**
+
+    W: Failed to fetch http://http.debian.net/debian/dists/wheezy-backports/main/binary-i386/PackagesIndex  MD5Sum mismatch
+    
+    E: Some index files failed to download. They have been ignored, or old ones used instead.
+
     apt-get -t testing install hostapd
+
+**_[WHICH TAKES US TO..]_**
+
+    Installing new version of config file /etc/hostapd/ifupdown.sh ...
+    Configuration file `/etc/init.d/hostapd'
+     ==> Modified (by you or by a script) since installation.
+     ==> Package distributor has shipped an updated version.
+       What would you like to do about it ?  Your options are:
+        Y or I  : install the package maintainer's version
+        N or O  : keep your currently-installed version
+          D     : show the differences between the versions
+          Z     : start a shell to examine the situation
+     The default action is to keep your current version.
+    *** hostapd (Y/I/N/O/D/Z) [default=N] ? N
+
+**_[PREVIOUSLY I CHOSE 'Y' BUT NOW REALISING THIS PROBABLY OVERWRITES THE TESTING VERSION, SO THIS TIME 'N'.  I STILL GET THE "Ignoring Provides line with DepCompareOp for package" ERRORS AFTER THIS THOUGH.]_**
 
 At some point it will ask permission to restart services during package updates without asking permission, use the arrow keys to toggle to say "Yes" and let it carry on.  
 
@@ -335,7 +364,7 @@ In the hosts file, which on any computer tells it what names it should associate
 
 And add the line:
 
-    192.168.0.1 mm
+    192.168.0.1 data.msf
 
 Or whatever you want as the name that people will use to connect to your Edison (you could use "server" or "eddie", or "davidleeroth", or whatever, instead of mm).  The name mm, by the way, refers to the Missing Maps, the project for which this server is being first deployed http://missingmaps.org.  It doesn't correspond to anything real in the world, it's purely a local name, on the local area network, for the IP address of the Edison.  You will need to give this name to the setup script when you actually set up the ODK Aggregate server, or your instance of ODK Aggregate will not function correctly.
 
@@ -363,6 +392,8 @@ Now edit the hostapd default configuration:
 Scroll down for a while until you find the line:
 
     #DAEMON_CONF="/etc/hostapd/hostapd.conf"
+
+**_[MAYBE SIGNIFICANT BUT THAT LINE DIDN'T EXIST, INSTEAD #DAEMON_CONF="", SO I UNCOMMENTED IT AND ADDED PATH]_**
 
 and uncomment it (remove '#').
 
@@ -406,6 +437,8 @@ Now kill the special version of the dchp server (udchpd) that is specifically bu
 At the top there's a line that says "interface wlan0  #default: eth0", change that to 
 
     interface lo
+
+**_[LAST NOTE: GET TO THIS STAGE AND ACTUALLY THE WIFI IS UP AND RUNNING!  I CAN ACCESS THE SERVER VIA I.P., BUT NOT DOMAIN NAME]_**
 
 Now reboot, and you should see a new wireless network appear in the room; it is your Edison, now an independent provider of a Local Area Network.
 
