@@ -442,7 +442,7 @@ At the top there's a line that says "interface wlan0  #default: eth0", change th
 
     interface lo
 
-**_[LAST NOTE: GET TO THIS STAGE AND ACTUALLY THE WIFI IS UP AND RUNNING!  I CAN ACCESS THE SERVER VIA I.P., BUT NOT DOMAIN NAME]_**
+**_[LAST NOTE: GET TO THIS STAGE AND ACTUALLY THE WIFI IS UP AND RUNNING!  I CAN ACCESS THE SERVER VIA IP AND DOMAIN (N.B. MY MAC STILL CAN'T CONNECT VIA DOMAIN NAME, BUT THAT's ANOTHER ISSUE..)]_**
 
 Now reboot, and you should see a new wireless network appear in the room; it is your Edison, now an independent provider of a Local Area Network.
 
